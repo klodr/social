@@ -6,7 +6,7 @@ from odoo import _
 from odoo.exceptions import ValidationError
 
 
-def pre_init_hook(cr):
+def pre_init_hook(env):
     """Make sure there are no duplicates before installing the module.
 
     If you define an unique key in Odoo that cannot be applied, Odoo will log a
@@ -14,6 +14,7 @@ def pre_init_hook(cr):
     is useless without those constraints, we check here if all will work before
     installing, and provide a user-friendly message in case of failure.
     """
+    cr = env.cr
     errors = list()
     # Search for duplicates in emails
     cr.execute(

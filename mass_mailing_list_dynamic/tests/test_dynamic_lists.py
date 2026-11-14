@@ -139,7 +139,7 @@ class DynamicListCase(BaseCommon):
         self.list.flush_recordset()
         self.assertEqual(self.list.contact_count, 5)
         # Create a new partner
-        self.partners.create(
+        self.env["res.partner"].create(
             {
                 "name": "extra partner",
                 "category_id": [(4, self.tag.id, False)],
@@ -197,14 +197,14 @@ class DynamicListCase(BaseCommon):
                 "sync_domain": repr([("category_id", "in", tag2.ids)]),
             }
         )
-        partner_1 = self.partners.create(
+        partner_1 = self.env["res.partner"].create(
             {
                 "name": "Demo 1",
                 "email": "demo1@demo.com",
                 "category_id": [(4, self.tag.id, False)],
             }
         )
-        partner_2 = self.partners.create(
+        partner_2 = self.env["res.partner"].create(
             {
                 "name": "Demo 2",
                 "email": "demo2@demo.com",

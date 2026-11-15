@@ -3,10 +3,10 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 
-def post_init_hook(cr, registry):
-    cr.execute(
+def post_init_hook(env):
+    env.cr.execute(
         """
-        UPDATE mailing_contact_list_rel
+        UPDATE mailing_subscription
         SET subscription_date = create_date
         WHERE NOT opt_out
         """

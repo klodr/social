@@ -5,7 +5,7 @@
 {
     "name": "Mass Mailing Subscription Date",
     "summary": "Track contact's subscription date to mailing lists",
-    "version": "14.0.1.0.0",
+    "version": "18.0.1.0.0",
     "author": "Camptocamp, Odoo Community Association (OCA)",
     "maintainers": ["ivantodorovich"],
     "website": "https://github.com/OCA/social",
@@ -13,5 +13,6 @@
     "category": "Marketing",
     "depends": ["mass_mailing"],
     "data": ["views/mailing_contact_subscription.xml"],
+    "installable": True,
     "post_init_hook": "post_init_hook",
 }

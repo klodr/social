@@ -6,14 +6,17 @@ from odoo import api, fields, models
 
 
 class MailingContactSubscription(models.Model):
-    _inherit = "mailing.contact.subscription"
+    _inherit = "mailing.subscription"
 
     subscription_date = fields.Datetime(readonly=True)
 
-    @api.model
-    def create(self, vals):
-        vals["subscription_date"] = not vals.get("opt_out") and fields.Datetime.now()
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            vals["subscription_date"] = (
+                not vals.get("opt_out") and fields.Datetime.now()
+            )
+        return super().create(vals_list)
 
     def write(self, vals):
         if "opt_out" in vals:

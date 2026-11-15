@@ -4,14 +4,19 @@
 {
     "name": "Mail full expand",
     "summary": "Expand mail in a big window",
-    "version": "14.0.1.0.0",
+    "version": "18.0.1.0.0",
     "category": "Social Network",
     "website": "https://github.com/OCA/social",
     "author": "Tecnativa, Odoo Community Association (OCA)",
     "license": "AGPL-3",
     "application": False,
     "installable": True,
-    "depends": ["mail", "web"],
-    "data": ["views/mail_full_expand.xml", "views/assets.xml"],
-    "qweb": ["static/src/components/message/mail_full_expand.xml"],
+    "depends": ["mail"],
+    "data": ["views/mail_full_expand.xml"],
+    "assets": {
+        "web.assets_backend": [
+            "mail_full_expand/static/src/components/message/mail_full_expand.js",
+            "mail_full_expand/static/src/components/message/mail_full_expand.xml",
+        ],
+    },
 }

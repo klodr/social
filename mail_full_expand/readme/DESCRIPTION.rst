@@ -8,5 +8,5 @@ removes important information.
 Also, messages are narrow to fit in the conversations views, but sometimes you
 receive a mail with predefined width and cannot read it.
 
-This module adds a button to all messages to read them in a floating window
-with their full contents.
+This module adds an action to messages in the internal web client to read them
+in a floating window with their full contents.

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2014-2015 Grupo ESOC <http://www.grupoesoc.es>License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html). -->
+<templates xml:space="preserve">
+    <t t-name="mail_full_expand.FullExpandButton">
+        <button
+            class="btn border-0 px-1 py-0 rounded-0"
+            t-att-class="props.classNames"
+            t-att-title="props.title"
+            t-att-aria-label="props.title"
+            name="full-expand"
+            t-on-click.stop="props.onClick"
+        >
+            <i class="fa fa-expand fa-lg" />
+        </button>
+    </t>
+</templates>
